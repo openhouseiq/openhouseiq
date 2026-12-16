@@ -1,3 +1,4 @@
+import { money } from "@/lib/country";
 import { offerConditions } from "@/lib/offerScoring";
 
 // Turns a visitor's feedback or offer into one plain "CRM record" that any CRM
@@ -7,7 +8,7 @@ import { parseAnswers } from "@/lib/customQuestions";
 
 export type CrmKind = "feedback" | "offer";
 
-export type CrmListing = { id: string; address: string | null };
+export type CrmListing = { id: string; address: string | null; country?: string | null };
 
 export type CrmFeedbackRow = {
   id: string;
@@ -94,11 +95,6 @@ function lines(pairs: [string, string | null | undefined][]): string {
     .join("\n");
 }
 
-function money(amount: number | string): string {
-  const n = typeof amount === "string" ? Number(amount) : amount;
-  return Number.isFinite(n) ? `$${n.toLocaleString("en-AU", { maximumFractionDigits: 0 })}` : String(amount);
-}
-
 /** Null when there's nobody to add to a CRM (anonymous feedback). */
 export function feedbackRecord(row: CrmFeedbackRow, listing: CrmListing): CrmRecord | null {
   if (row.is_anonymous || !row.name || (!row.email && !row.phone)) return null;
@@ -145,12 +141,12 @@ export function offerRecord(row: CrmOfferRow, listing: CrmListing): CrmRecord {
     email: row.email,
     phone: row.phone,
     listingAddress: address,
-    subject: `Offer ${money(row.offer_amount)} – ${address}`,
+    subject: `Offer ${money(row.offer_amount, listing.country)} – ${address}`,
     body: [
       `Offer submitted for ${address} via Open Home Hero.`,
       "",
       lines([
-        ["Offer amount", money(row.offer_amount)],
+        ["Offer amount", money(row.offer_amount, listing.country)],
         ["Finance", row.financing_type ? FINANCE[row.financing_type] ?? row.financing_type : null],
         ["Settlement", row.settlement_term ? SETTLEMENT[row.settlement_term] ?? row.settlement_term : null],
         ["Willing to waive building & pest", yesNo(row.waive_inspection)],

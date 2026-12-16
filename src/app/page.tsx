@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
+import { Price, RegionSelector } from "@/components/RegionPricing";
+import { REGIONAL_PRICING } from "@/lib/pricing";
 import { Wordmark } from "@/components/Wordmark";
 import { HeroPanel } from "@/components/landing/HeroPanel";
 import { WorkflowTabs } from "@/components/landing/WorkflowTabs";
@@ -40,7 +42,7 @@ const FAQS = [
   {
     question: "How much does Open Home Hero cost?",
     answer:
-      "Open Home Hero is one plan with every feature included: $39/month or $390/year (two months free). New accounts start with a 14-day free trial.",
+      `Open Home Hero is one plan with every feature included: ${REGIONAL_PRICING ? "A$39/month or A$390/year in Australia (local pricing for New Zealand and the US is shown above)" : "$39/month or $390/year"} (two months free). New accounts start with a 14-day free trial.`,
   },
   {
     question: "Does it replace my CRM?",
@@ -333,6 +335,7 @@ export default function Home() {
           <p className="mt-3 text-ink-soft">
             One plan, every feature. Start with a 14-day free trial.
           </p>
+          <RegionSelector />
           <div className="group mx-auto mt-10 max-w-4xl">
             <input
               type="checkbox"
@@ -344,7 +347,7 @@ export default function Home() {
               <div className="flex flex-col justify-center rounded-md border border-line bg-paper-card p-8">
                 <p className="text-sm font-medium text-ink-soft">Monthly</p>
                 <p className="mt-2 font-serif text-4xl font-medium text-ink">
-                  $39
+                  <Price plan="monthly" />
                   <span className="text-base font-sans font-normal text-ink-soft">
                     /month
                   </span>
@@ -356,7 +359,7 @@ export default function Home() {
                   Yearly · save 2 months
                 </p>
                 <p className="mt-2 font-serif text-4xl font-medium text-ink">
-                  $390
+                  <Price plan="yearly" />
                   <span className="text-base font-sans font-normal text-ink-soft">
                     /year
                   </span>
@@ -371,7 +374,7 @@ export default function Home() {
                   Agency · 3+ agents
                 </p>
                 <p className="mt-2 font-serif text-4xl font-medium text-paper">
-                  $37.05
+                  <Price plan="agency" />
                   <span className="text-base font-sans font-normal text-navy-soft">
                     /agent/month
                   </span>

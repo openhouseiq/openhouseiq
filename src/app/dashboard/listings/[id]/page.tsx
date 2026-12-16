@@ -1,4 +1,4 @@
-import { terms } from "@/lib/country";
+import { money, terms } from "@/lib/country";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
@@ -187,7 +187,7 @@ export default async function ListingDetailPage({
               {listing.address}
             </h1>
             <p className="mt-1 text-ink-soft">
-              ${Number(listing.price).toLocaleString()}
+              {money(listing.price, listing.country)}
               {isRental ? `/${terms(listing.country).rentPeriod}` : ""}
               {listing.bedrooms ? ` · ${listing.bedrooms} bd` : ""}
               {listing.bathrooms ? ` · ${listing.bathrooms} ba` : ""}

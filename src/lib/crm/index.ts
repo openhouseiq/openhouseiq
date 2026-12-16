@@ -171,10 +171,10 @@ async function loadRecord(service: SupabaseClient, kind: CrmKind, sourceId: stri
   if (!row) return "gone";
   const { data: listing } = await service
     .from("listings")
-    .select("id, address")
+    .select("id, address, country")
     .eq("id", (row as { listing_id: string }).listing_id)
     .maybeSingle();
-  const l = { id: (listing?.id as string) ?? "", address: (listing?.address as string | null) ?? null };
+  const l = { id: (listing?.id as string) ?? "", address: (listing?.address as string | null) ?? null, country: (listing?.country as string | null) ?? null };
   return kind === "feedback" ? feedbackRecord(row as CrmFeedbackRow, l) : offerRecord(row as CrmOfferRow, l);
 }
 

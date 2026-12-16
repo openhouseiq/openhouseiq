@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { Price, RegionSelector, useRegion } from "@/components/RegionPricing";
+import { PRICING, REGIONAL_PRICING } from "@/lib/pricing";
 import type { Subscription } from "@/lib/types";
 
 function daysLeft(iso: string): number {
@@ -18,6 +20,7 @@ export function BillingSection({
 }) {
   const [loading, setLoading] = useState<"monthly" | "yearly" | "portal" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const region = useRegion();
 
   const isTrialing = subscription?.status === "trialing";
   const isActive = subscription?.status === "active";
@@ -33,7 +36,7 @@ export function BillingSection({
       const res = await fetch("/api/stripe/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
+        body: JSON.stringify({ plan, currency: PRICING[region].currency }),
       });
       const result = await res.json();
       if (!res.ok || !result.url) {
@@ -110,6 +113,8 @@ export function BillingSection({
         </p>
       )}
 
+      {!hasStripeSubscription && !subscription?.stripe_customer_id ? <RegionSelector /> : null}
+
       {!hasStripeSubscription ? (
         <div className="flex flex-wrap items-center gap-3">
           <Button
@@ -117,14 +122,22 @@ export function BillingSection({
             disabled={loading !== null}
             onClick={() => goToCheckout("monthly")}
           >
-            {loading === "monthly" ? "Loading…" : "Subscribe — $39/month"}
+            {loading === "monthly" ? "Loading…" : REGIONAL_PRICING && subscription?.stripe_customer_id ? (
+              "Subscribe — Monthly"
+            ) : (
+              <>Subscribe — <Price plan="monthly" />/month</>
+            )}
           </Button>
           <Button
             variant="secondary"
             disabled={loading !== null}
             onClick={() => goToCheckout("yearly")}
           >
-            {loading === "yearly" ? "Loading…" : "Subscribe — $390/year"}
+            {loading === "yearly" ? "Loading…" : REGIONAL_PRICING && subscription?.stripe_customer_id ? (
+              "Subscribe — Yearly"
+            ) : (
+              <>Subscribe — <Price plan="yearly" />/year</>
+            )}
           </Button>
           {subscription?.stripe_customer_id ? (
             <button

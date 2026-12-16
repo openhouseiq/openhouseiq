@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { siteOrigin } from "@/lib/siteUrl";
 import { stripe } from "@/lib/stripe";
+import { checkoutCurrency } from "@/lib/pricing";
 import { getCurrentUser } from "@/lib/supabase/current-user";
 import { createServiceClient } from "@/lib/supabase/service";
 import { attributeReferral } from "@/lib/referrals";
@@ -41,6 +42,7 @@ export async function POST(request: Request) {
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
+      ...(subscription?.stripe_customer_id ? {} : checkoutCurrency(body.currency)),
       customer: subscription?.stripe_customer_id ?? undefined,
       customer_email: subscription?.stripe_customer_id ? undefined : user.email,
       client_reference_id: user.id,

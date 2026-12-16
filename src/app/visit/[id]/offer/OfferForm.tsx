@@ -18,7 +18,7 @@ function parseDepositPercent(text: string): number | null {
   const n = Number(cleaned);
   return n > 0 && n <= 100 ? Math.round(n * 10) / 10 : null;
 }
-import { terms } from "@/lib/country";
+import { money, terms } from "@/lib/country";
 
 // Quick on a phone: details pre-filled for returning visitors, the amount
 // accepts "750,000" or "$750k"-style typing and shows what it read, and
@@ -152,7 +152,7 @@ export function OfferForm({ listingId, country }: { listingId: string; country?:
           {amountText ? (
             <p className={`mt-1 text-sm ${amount ? "text-ink" : "text-error"}`}>
               {amount
-                ? `$${amount.toLocaleString("en-AU")}`
+                ? money(amount, country)
                 : "Type the amount in numbers, for example 750,000"}
             </p>
           ) : null}
@@ -176,7 +176,7 @@ export function OfferForm({ listingId, country }: { listingId: string; country?:
               {depositPercent === null
                 ? "Type a percentage, for example 10"
                 : amount
-                  ? `${depositPercent}% deposit · $${Math.round((amount * depositPercent) / 100).toLocaleString("en-AU")}`
+                  ? `${depositPercent}% deposit · ${money(Math.round((amount * depositPercent) / 100), country)}`
                   : `${depositPercent}% deposit`}
             </p>
           ) : null}

@@ -1,4 +1,4 @@
-import { terms } from "@/lib/country";
+import { money, terms } from "@/lib/country";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -206,7 +206,7 @@ export default async function ListingReportPage({
               {listing.address}
             </h1>
             <p className="mt-2 text-sm text-ink-soft">
-              ${Number(listing.price).toLocaleString()}
+              {money(listing.price, listing.country)}
               {isRental ? `/${terms(listing.country).rentPeriod}` : ""}
               {listing.bedrooms ? ` · ${listing.bedrooms} bd` : ""}
               {listing.bathrooms ? ` · ${listing.bathrooms} ba` : ""}
@@ -383,7 +383,7 @@ export default async function ListingReportPage({
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-ink">{offer.name}</p>
                         <p className="text-sm font-semibold text-brass">
-                          ${Number(offer.offer_amount).toLocaleString()}
+                          {money(offer.offer_amount, listing.country)}
                         </p>
                       </div>
                       {hasSellerPreferences ? (

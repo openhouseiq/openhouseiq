@@ -1,5 +1,6 @@
 "use client";
 
+import { money } from "@/lib/country";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ContactLine } from "@/components/ui/ContactLine";
@@ -13,7 +14,7 @@ import {
 } from "@/lib/offerScoring";
 import type { Offer } from "@/lib/types";
 
-type PrefListing = Omit<ScoringListing, "price">;
+type PrefListing = Omit<ScoringListing, "price"> & { country?: string | null };
 
 const FINANCING_SHORT: Record<string, string> = {
   cash: "Cash buyer",
@@ -241,7 +242,7 @@ export function OffersBoard({
                 </div>
 
                 <p className="font-display text-xl font-semibold! text-ink tabular-nums">
-                  ${Number(offer.offer_amount).toLocaleString()}
+                  {money(offer.offer_amount, listing.country)}
                 </p>
 
                 <p className="text-sm text-ink">
