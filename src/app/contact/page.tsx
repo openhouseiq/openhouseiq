@@ -110,8 +110,10 @@ export default function ContactPage() {
             <div>
               <dt className="font-medium text-ink">Does it replace my CRM?</dt>
               <dd>
-                No. Open Home Hero captures open home feedback and offers, and you can export
-                every lead as a CSV to import into the CRM you already use.
+                No — it feeds the CRM you already use. Leads flow straight into Follow Up Boss,
+                HubSpot, Lofty and Pipedrive, with each visitor&apos;s feedback or offer attached.
+                Using something else? Export every lead as a CSV and import it anywhere. VaultRE,
+                Rex and Box+Dice connections are on the way.
               </dd>
             </div>
             <div>
