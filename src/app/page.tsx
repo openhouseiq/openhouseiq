@@ -13,7 +13,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL;
 export const metadata: Metadata = {
   title: "Open Home Hero — QR Code Feedback & Offers for Agents",
   description:
-    "Instant open home feedback and organised offers from one QR code. No paper sign-in sheets, no app for visitors. Built for Australian real estate agents.",
+    "Instant open home feedback and organised offers from one QR code. No paper sign-in sheets, no app for visitors. For real estate agents in Australia, New Zealand, the US and the UAE.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Open Home Hero — QR Code Feedback & Offers for Agents",
@@ -42,7 +42,7 @@ const FAQS = [
   {
     question: "How much does Open Home Hero cost?",
     answer:
-      `Open Home Hero is one plan with every feature included: ${REGIONAL_PRICING ? "A$39/month or A$390/year in Australia (local pricing for New Zealand and the US is shown above)" : "$39/month or $390/year"} (two months free). New accounts start with a 14-day free trial.`,
+      `Open Home Hero is one plan with every feature included: ${REGIONAL_PRICING ? "A$39/month or A$390/year in Australia (local pricing for New Zealand, the US and the UAE is shown above)" : "$39/month or $390/year"} (two months free). New accounts start with a 14-day free trial.`,
   },
   {
     question: "Does it replace my CRM?",

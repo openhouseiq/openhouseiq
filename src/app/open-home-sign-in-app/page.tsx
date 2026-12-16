@@ -1,3 +1,4 @@
+import { REGIONAL_PRICING } from "@/lib/pricing";
 import Link from "next/link";
 import { YouTubeVideo } from "@/components/marketing/YouTubeVideo";
 import type { Metadata } from "next";
@@ -164,7 +165,7 @@ const FAQS = [
   {
     question: "Is it only for Australia?",
     answer:
-      "Open Home Hero is built in Australia and uses Australian terms like open home and inspection, but it works anywhere. The CRMs it connects to today (Follow Up Boss, HubSpot, Lofty and Pipedrive) are widely used by agents in the US. Billing is in Australian dollars: A$39 a month is roughly US$27 at current exchange rates.",
+      `Open Home Hero is built in Australia and works for agents in New Zealand, the US and the UAE too. Choose your country in Settings for local wording. The CRMs it connects to today are Follow Up Boss, HubSpot, Lofty and Pipedrive. ${REGIONAL_PRICING ? "Pricing is shown in A$, NZ$, US$ or AED." : "Billing is in Australian dollars: A$39 a month is roughly US$27 at current exchange rates."}`,
   },
 ];
 
@@ -442,7 +443,7 @@ export default function OpenHomeSignInAppPage() {
               ))}
             </div>
             <p className="mt-8 text-center text-sm text-ink-soft">
-              14-day free trial, then A$39 a month (roughly US$27; billed in Australian dollars).
+              14-day free trial, then A$39 a month{REGIONAL_PRICING ? " (local pricing for New Zealand, the US and the UAE)" : " (roughly US$27; billed in Australian dollars)"}.
             </p>
           </div>
         </section>
