@@ -38,7 +38,17 @@ export async function POST(request: Request) {
     );
   }
 
+  // One free trial per account: anyone who has had a subscription before
+  // (paused or cancelled) pays from the start and must give a card.
+  const hadSubscription = Boolean(subscription?.stripe_subscription_id);
+
   try {
+    // End a paused subscription first, so adding a card can never leave the
+    // customer with two subscriptions.
+    if (subscription?.status === "paused" && subscription.stripe_subscription_id) {
+      await stripe.subscriptions.cancel(subscription.stripe_subscription_id);
+    }
+
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       customer: subscription?.stripe_customer_id ?? undefined,
@@ -46,10 +56,19 @@ export async function POST(request: Request) {
       client_reference_id: user.id,
       line_items: [{ price: priceId, quantity: 1 }],
       subscription_data: {
-        trial_period_days: 14,
+        // No card up front: if no payment method is added during the trial,
+        // Stripe pauses the subscription at trial end instead of charging.
+        ...(hadSubscription
+          ? {}
+          : {
+              trial_period_days: 14,
+              trial_settings: {
+                end_behavior: { missing_payment_method: "pause" as const },
+              },
+            }),
         metadata: { supabase_user_id: user.id },
       },
-      payment_method_collection: "always",
+      payment_method_collection: hadSubscription ? "always" : "if_required",
       managed_payments: { enabled: false },
       success_url: `${origin}/dashboard/settings?tab=billing&billing=success`,
       cancel_url: `${origin}/dashboard/settings?tab=billing&billing=cancelled`,

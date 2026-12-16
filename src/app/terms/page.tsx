@@ -27,7 +27,7 @@ export default function TermsPage() {
 
       <main className="mx-auto max-w-3xl px-6 pb-20">
         <h1 className="font-serif text-3xl font-medium text-ink">Terms of Service</h1>
-        <p className="mt-2 text-sm text-ink-soft">Last updated 9 September 2026</p>
+        <p className="mt-2 text-sm text-ink-soft">Last updated 17 December 2026</p>
 
         <div className="mt-8 space-y-6 text-sm leading-relaxed text-ink">
           <section>
@@ -56,11 +56,13 @@ export default function TermsPage() {
               3. Accounts and trial
             </h2>
             <p className="mt-2">
-              New accounts include a 14-day free trial. No payment is required to
-              start a trial. If you do not subscribe before the trial ends, your
-              account moves to read-only mode: you can still view existing
-              listings, feedback, and offers, but cannot create new listings
-              until you subscribe.
+              New accounts include a 14-day free trial. No payment method is
+              required to start a trial, and no charge is made unless you
+              choose to subscribe. We email you before the trial ends. If you
+              do not subscribe before the trial ends, your account pauses and
+              moves to read-only mode: you can still view existing listings,
+              feedback, and offers, but cannot create new listings until you
+              subscribe.
             </p>
             <p className="mt-2">
               You are responsible for keeping your login credentials secure and
@@ -77,8 +79,11 @@ export default function TermsPage() {
               through our payment processor, Stripe. We do not store your card
               details. Subscriptions renew automatically until cancelled. You
               can cancel or manage your subscription at any time from the
-              Billing section of your account, which opens Stripe&apos;s secure
-              billing portal.
+              Billing section of your account (Settings → Billing), which
+              opens Stripe&apos;s secure billing portal. Cancelling during
+              the free trial means no charge is made. Cancelling a paid
+              subscription stops future renewals; access continues until the
+              end of the paid period.
             </p>
             <p className="mt-2">
               Fees are non-refundable except where required by law.

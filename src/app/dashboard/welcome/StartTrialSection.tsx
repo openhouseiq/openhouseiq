@@ -51,6 +51,10 @@ export function StartTrialSection() {
           {loading === "yearly" ? "Loading…" : `Start free trial — ${formatPrice(region, "year")}/year after`}
         </Button>
       </div>
+      <p className="text-xs text-ink-soft">
+        No card needed. Nothing to pay unless you subscribe — we email you
+        before the trial ends.
+      </p>
       {error ? <p className="text-sm text-error">{error}</p> : null}
     </div>
   );

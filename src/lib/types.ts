@@ -136,7 +136,8 @@ export type SubscriptionStatus =
   | "canceled"
   | "incomplete"
   | "incomplete_expired"
-  | "unpaid";
+  | "unpaid"
+  | "paused";
 
 export type Subscription = {
   id: string;
@@ -158,7 +159,8 @@ export type AgencyStatus =
   | "past_due"
   | "canceled"
   | "incomplete_expired"
-  | "unpaid";
+  | "unpaid"
+  | "paused";
 
 export type Agency = {
   id: string;

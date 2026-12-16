@@ -121,9 +121,12 @@ export async function POST(request: Request) {
       line_items: [{ price: priceId, quantity: seats }],
       subscription_data: {
         trial_period_days: 14,
+        trial_settings: {
+          end_behavior: { missing_payment_method: "pause" },
+        },
         metadata: { type: "agency", agency_id: agency.id },
       },
-      payment_method_collection: "always",
+      payment_method_collection: "if_required",
       managed_payments: { enabled: false },
       success_url: `${origin}/dashboard/agency?billing=success`,
       cancel_url: `${origin}/dashboard/agency?billing=cancelled`,

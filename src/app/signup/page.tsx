@@ -108,6 +108,9 @@ function SignUpForm() {
       <h1 className="font-serif text-2xl font-medium text-ink">
         Create your account
       </h1>
+      <p className="mt-1.5 text-sm font-medium text-ink">
+        14-day free trial · No card needed · Nothing to pay unless you subscribe
+      </p>
       <p className="mt-1.5 text-sm text-[#3b4657]">
         Already have an account?{" "}
         <Link href="/login" className="text-brass underline">
@@ -168,7 +171,7 @@ function SignUpForm() {
             required
           />
           <FormField
-            label="Phone number"
+            label="Phone number (optional)"
             id="phone"
             type="tel"
             autoComplete="tel"
@@ -190,7 +193,11 @@ function SignUpForm() {
           />
           <p className="mt-1.5 text-xs text-[#3b4657]">{PASSWORD_HINT}</p>
 
-          <div>
+          <details>
+            <summary className="cursor-pointer text-sm font-medium text-ink">
+              Have a referral code or headshot? Add them now (optional)
+            </summary>
+            <div className="mt-3">
             <FormField
               label="Referral code (optional)"
               id="referralCode"
@@ -206,9 +213,8 @@ function SignUpForm() {
               If another agent sent you a link, their code goes here. It fills in by itself
               when you use their link.
             </p>
-          </div>
 
-          <div className="border-t border-line pt-4">
+          <div className="border-t border-line pt-4 mt-4">
             <label htmlFor="photo" className="mb-1.5 block text-sm font-medium text-ink">
               Headshot
             </label>
@@ -223,13 +229,23 @@ function SignUpForm() {
               accept="image/*"
               className={fileInputClasses}
             />
-          </div>
+            </div>
+            </div>
+          </details>
 
           <Turnstile onToken={setCaptchaToken} resetKey={captchaReset} />
 
           {error ? <p className="text-sm text-error">{error}</p> : null}
 
           <SubmitButton loading={loading}>Sign up</SubmitButton>
+
+          <p className="rounded-md border border-line bg-paper px-3 py-2 text-center text-xs text-[#3b4657]">
+            Data stored with Australian-region hosting where available · Passwords hashed, never
+            stored in plain text · A person replies to support email within one business day ·{" "}
+            <Link href="/security" className="text-brass underline">
+              Security details
+            </Link>
+          </p>
 
           <p className="text-center text-xs text-[#3b4657]">
             By signing up, you agree to our{" "}

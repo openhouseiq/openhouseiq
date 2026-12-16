@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { Wordmark } from "@/components/Wordmark";
 import { HeroPanel } from "@/components/landing/HeroPanel";
+import { YouTubeVideo } from "@/components/marketing/YouTubeVideo";
 import { WorkflowTabs } from "@/components/landing/WorkflowTabs";
 import { DEFAULT_SITE_URL, SOCIAL_LINKS } from "@/lib/brand";
 
@@ -42,6 +43,26 @@ const FAQS = [
     question: "How much does Open Home Hero cost?",
     answer:
       "Open Home Hero is one plan with every feature included: $39/month or $390/year (two months free). New accounts start with a 14-day free trial.",
+  },
+  {
+    question: "Will older visitors use it?",
+    answer:
+      "If they can point a phone camera, they can use it — no app, no account, no password. Most visitors finish in about a minute, and you can still take details verbally and add them yourself.",
+  },
+  {
+    question: "What if there is no mobile reception?",
+    answer:
+      "The form is a lightweight web page that loads on one bar of signal. If a visitor truly cannot load it, their details can be added manually afterwards so nobody is lost.",
+  },
+  {
+    question: "What exactly does my vendor receive?",
+    answer:
+      "A clean summary of the open home: how many visitors came, what they said about price, condition and location, and every offer ranked against the priorities your seller set. Print it, save it as a PDF, or walk through it together on the Monday call.",
+  },
+  {
+    question: "What happens when my free trial ends?",
+    answer:
+      "Nothing automatic. No card is taken when you start, so nothing can be charged. We email you three days before the trial ends. If you do not subscribe, your account simply pauses — your listings, feedback and offers stay viewable, and everything is where you left it if you come back.",
   },
   {
     question: "Does it replace my CRM?",
@@ -180,11 +201,11 @@ export default function Home() {
           <Link href="/signup">
             <Button variant="primary" className="px-6 py-3.5 text-base">Start free trial</Button>
           </Link>
-          <a href="#workflow">
-            <Button variant="secondary" className="px-6 py-3.5 text-base">See how it works →</Button>
-          </a>
+          <Link href="/preview">
+            <Button variant="secondary" className="px-6 py-3.5 text-base">See what your visitors see →</Button>
+          </Link>
         </div>
-        <p className="mt-5 text-sm text-ink-soft">14-day free trial · Works with your CRM · No app for visitors</p>
+        <p className="mt-5 text-sm text-ink-soft">14-day free trial · No card needed · Nothing to pay unless you subscribe · No app for visitors</p>
         <HeroPanel />
       </main>
 
@@ -252,6 +273,27 @@ export default function Home() {
         <p className="mx-auto mt-12 max-w-6xl text-center text-sm text-ink-soft">
           CAPTCHA-protected forms · No app for visitors · Export your data anytime
         </p>
+      </section>
+
+
+      <section aria-label="The Monday vendor call" className="border-t border-line bg-paper px-6 py-20">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-xs tracking-[0.08em] text-brass-deep">THE MONDAY CALL</p>
+          <h2 className="mt-3 font-serif text-3xl text-ink sm:text-4xl">Monday, 9am. Your vendor asks: &ldquo;How did Saturday go?&rdquo;</h2>
+          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-ink-soft">
+            With Open Home Hero you open one report: how many came, what they said about price,
+            condition and location, and every offer ranked against what your seller told you matters.
+            Show the vendor the numbers, not your memory.
+          </p>
+          <div className="mx-auto mt-10 max-w-3xl">
+            <YouTubeVideo
+              id="dLj65xJ5eYc"
+              title="Open Home Sign-In App for Real Estate Agents: QR Code Sign-In in 7 Steps"
+              thumbnail="/videos/qr-sign-in-tutorial.jpg"
+            />
+            <p className="mt-3 text-xs text-ink-soft">From adding a listing to every visitor landing in your CRM. Under 90 seconds.</p>
+          </div>
+        </div>
       </section>
 
       <section id="crm" className="scroll-mt-20 border-t border-line px-6 py-20">
@@ -362,7 +404,7 @@ export default function Home() {
                     /year
                   </span>
                 </p>
-                <p className="mt-3 text-xs text-ink-soft">For one agent</p>
+                <p className="mt-3 text-xs text-ink-soft">That is $32.50/month, billed yearly</p>
               </div>
               <label
                 htmlFor="agency-pricing-toggle"
@@ -443,10 +485,25 @@ export default function Home() {
             ))}
           </ul>
 
+          <div className="mx-auto mt-10 max-w-2xl rounded-md border border-line bg-paper-card p-6 text-left">
+            <h3 className="font-serif text-lg font-medium text-ink">What happens after 14 days?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+              Nothing automatic. No card is taken when you start, so nothing can be charged.
+              We email you three days before your trial ends. If you do not subscribe, your
+              account simply pauses — your listings, feedback and offers stay viewable, and
+              everything is where you left it if you come back.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              At $39 a month, Open Home Hero costs less than one hour of your time. One extra
+              listing pays for years of it.
+            </p>
+          </div>
+
           <div className="mt-10">
             <Link href="/signup">
               <Button variant="primary">Start your free trial</Button>
             </Link>
+            <p className="mt-3 text-sm text-ink-soft">No card needed · Nothing to pay unless you subscribe · Cancel anytime</p>
           </div>
         </div>
       </section>
@@ -486,11 +543,12 @@ export default function Home() {
           <Link href="/signup" className="mt-8 inline-block rounded-full bg-brass px-7 py-3.5 font-semibold text-navy hover:opacity-90">
             Start free trial →
           </Link>
+          <p className="mt-4 text-sm text-[#d9d0c3]">No card needed · Nothing to pay unless you subscribe · Cancel anytime</p>
         </div>
       </section>
 
       <footer className="border-t border-line px-6 py-6 text-center text-xs text-ink-soft">
-        <p>© 2026 Open Home Hero</p>
+        <p>© 2026 Open Home Hero · ABN 23 485 696 972 · Built in Australia for Australian agents</p>
         <p className="mt-2">
           <Link href="/terms" className="underline hover:text-brass">
             Terms

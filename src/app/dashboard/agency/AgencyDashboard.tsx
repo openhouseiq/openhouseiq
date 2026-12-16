@@ -40,6 +40,7 @@ const STATUS_LABELS: Record<string, string> = {
   canceled: "Canceled",
   incomplete_expired: "Setup expired",
   unpaid: "Unpaid",
+  paused: "Paused",
 };
 
 const seatOptions = Array.from({ length: AGENCY_MAX_SELF_SERVE_SEATS }, (_, i) => i + 1);

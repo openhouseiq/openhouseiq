@@ -3,6 +3,7 @@ import { JsonLd, webPage } from "@/components/JsonLd";
 import type { Metadata } from "next";
 import { Wordmark } from "@/components/Wordmark";
 import { CONTACT_EMAIL } from "@/lib/brand";
+import { BusinessDetails } from "@/components/BusinessDetails";
 
 const PAGE_TITLE = "Security — Open Home Hero";
 const PAGE_DESCRIPTION =
@@ -26,7 +27,7 @@ export default function SecurityPage() {
 
       <main className="mx-auto max-w-3xl px-6 pb-20">
         <h1 className="font-serif text-3xl font-medium text-ink">Security</h1>
-        <p className="mt-2 text-sm text-ink-soft">Last updated 13 October 2026</p>
+        <p className="mt-2 text-sm text-ink-soft">Last updated 17 December 2026</p>
 
         <div className="mt-8 space-y-6 text-sm leading-relaxed text-ink">
           <section>
@@ -49,6 +50,19 @@ export default function SecurityPage() {
               Data at rest — agent accounts, listings, feedback, and offers —
               is stored in a managed Postgres database with encryption at
               rest, provided by our infrastructure partner Supabase.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-lg font-medium text-ink">
+              Where data lives
+            </h2>
+            <p className="mt-2">
+              We choose Australian-region hosting where our providers offer
+              it. A small number of providers may process data overseas as
+              needed to provide their service, consistent with the
+              Australian Privacy Principles. We never sell personal
+              information.
             </p>
           </section>
 
@@ -150,6 +164,10 @@ export default function SecurityPage() {
               within 2 business days.
             </p>
           </section>
+        </div>
+
+        <div className="mt-10 border-t border-line pt-6 text-xs text-ink-soft">
+          <BusinessDetails className="space-y-0.5" />
         </div>
       </main>
     </div>

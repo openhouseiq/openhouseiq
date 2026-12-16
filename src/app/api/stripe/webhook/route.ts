@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { createServiceClient } from "@/lib/supabase/service";
+import { sendNotificationEmail } from "@/lib/notificationEmail";
 import { checkInfrastructureCheckpoint } from "@/lib/infraCheckpoints";
 import {
   applyPendingReferralCredits,
@@ -15,6 +16,33 @@ type Db = ReturnType<typeof createServiceClient>;
 /** Throws when a database write failed, so the webhook answers with an error and Stripe retries. */
 function check(result: { error: { message: string } | null }) {
   if (result.error) throw new Error(result.error.message);
+}
+
+
+/** Best-effort email to the account owner for a subscription (solo or agency). Never throws. */
+async function emailSubscriptionOwner(
+  supabase: Db,
+  subscription: Stripe.Subscription,
+  subject: string,
+  body: string,
+) {
+  try {
+    let userId = subscription.metadata?.supabase_user_id ?? null;
+    if (!userId && subscription.metadata?.agency_id) {
+      const { data: agency } = await supabase
+        .from("agencies")
+        .select("owner_user_id")
+        .eq("id", subscription.metadata.agency_id)
+        .maybeSingle();
+      userId = agency?.owner_user_id ?? null;
+    }
+    if (!userId) return;
+    const { data } = await supabase.auth.admin.getUserById(userId);
+    const email = data.user?.email;
+    if (email) await sendNotificationEmail(email, subject, body);
+  } catch (error) {
+    console.error("Trial email failed:", error);
+  }
 }
 
 async function processEvent(event: Stripe.Event, supabase: Db) {
@@ -112,6 +140,33 @@ async function processEvent(event: Stripe.Event, supabase: Db) {
       break;
     }
 
+
+    case "customer.subscription.trial_will_end": {
+      // Stripe sends this 3 days before the trial ends.
+      const subscription = event.data.object as Stripe.Subscription;
+      const endDate = subscription.trial_end
+        ? new Date(subscription.trial_end * 1000).toLocaleDateString("en-AU", {
+            day: "numeric",
+            month: "long",
+          })
+        : "soon";
+      await emailSubscriptionOwner(
+        supabase,
+        subscription,
+        "Your Open Home Hero trial ends in 3 days",
+        [
+          `Your 14-day free trial ends on ${endDate}.`,
+          "",
+          "No card was taken when you started, and nothing will be charged. If you do nothing, your account simply pauses — your listings, feedback and offers stay viewable.",
+          "",
+          "To keep creating listings and collecting offers, add a payment method before the trial ends: open Open Home Hero, go to Settings → Billing (agency owners: the Agency page), choose Manage billing and add a card. It takes under a minute.",
+          "",
+          "Questions? Reply to this email or write to contact@openhomehero.com.au.",
+        ].join("\n"),
+      );
+      break;
+    }
+
     case "customer.subscription.updated":
     case "customer.subscription.deleted": {
       const subscription = event.data.object as Stripe.Subscription;
@@ -183,6 +238,23 @@ async function processEvent(event: Stripe.Event, supabase: Db) {
           .update(update)
           .eq("stripe_customer_id", subscription.customer as string)
           .eq("stripe_subscription_id", subscription.id));
+      }
+
+      // Only on the change into "paused", not on later updates while paused.
+      const previous = event.data.previous_attributes as { status?: string } | undefined;
+      if (subscription.status === "paused" && previous?.status) {
+        await emailSubscriptionOwner(
+          supabase,
+          subscription,
+          "Your Open Home Hero trial has ended",
+          [
+            "Your 14-day free trial has ended and your account is paused. Nothing has been charged.",
+            "",
+            "Your listings, feedback and offers are still viewable. To keep creating listings and collecting offers, subscribe any time from Settings → Billing (agency owners: Manage billing on the Agency page) — your data is exactly where you left it.",
+            "",
+            "Questions? Reply to this email or write to contact@openhomehero.com.au.",
+          ].join("\n"),
+        );
       }
       break;
     }

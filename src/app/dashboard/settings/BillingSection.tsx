@@ -97,7 +97,7 @@ export function BillingSection({
             </span>
             .{" "}
             {subscription?.stripe_subscription_id
-              ? "Your subscription will automatically continue after it ends."
+              ? "If you've added a payment method, your subscription continues after the trial. If not, your account pauses and nothing is charged. Add one under Manage billing."
               : "Subscribe any time to keep creating listings after it ends."}
           </p>
         ) : (
