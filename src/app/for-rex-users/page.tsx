@@ -1,3 +1,4 @@
+import { LocalText } from "@/components/pricing/local";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
@@ -132,7 +133,7 @@ export default function ForRexUsersPage() {
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-soft">
             Rex runs your business. Open Home Hero sits alongside it at the open home, collecting
-            structured buyer feedback and offers your vendor can see side by side, for $39 a month.
+            structured buyer feedback and offers your vendor can see side by side, for <LocalText>$39</LocalText> a month.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/signup">
@@ -182,7 +183,7 @@ export default function ForRexUsersPage() {
               {FAQS.map((faq) => (
                 <details key={faq.question} className="rounded-md border border-line bg-paper p-5">
                   <summary className="cursor-pointer font-medium text-ink">{faq.question}</summary>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{faq.answer}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft"><LocalText>{faq.answer}</LocalText></p>
                 </details>
               ))}
             </div>

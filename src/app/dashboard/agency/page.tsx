@@ -1,3 +1,5 @@
+import { stripe } from "@/lib/stripe";
+import { regionForCurrency } from "@/lib/regions";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/supabase/current-user";
 import { createServiceClient } from "@/lib/supabase/service";
@@ -66,6 +68,14 @@ export default async function AgencyPage({
     (m) => m.status !== "invited" || m.invited_at >= cutoff,
   );
 
+  // The currency the plan was bought in. Falls back to Australian dollars.
+  const currency = agency?.stripe_subscription_id
+    ? await stripe.subscriptions
+        .retrieve(agency.stripe_subscription_id)
+        .then((s) => s.currency)
+        .catch(() => undefined)
+    : undefined;
+
   const fullName = (user.user_metadata?.full_name as string | undefined) ?? "";
 
   return (
@@ -93,6 +103,7 @@ export default async function AgencyPage({
           members={visibleMembers}
           isOwner={isOwner}
           justPaid={billing === "success"}
+          billingRegion={regionForCurrency(currency)}
         />
       </main>
     </div>

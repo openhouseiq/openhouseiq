@@ -1,3 +1,4 @@
+import { LocalAgencyFrom, LocalPrice, LocalText } from "@/components/pricing/local";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
@@ -344,7 +345,7 @@ export default function Home() {
               <div className="flex flex-col justify-center rounded-md border border-line bg-paper-card p-8">
                 <p className="text-sm font-medium text-ink-soft">Monthly</p>
                 <p className="mt-2 font-serif text-4xl font-medium text-ink">
-                  $39
+                  <LocalPrice interval="month" />
                   <span className="text-base font-sans font-normal text-ink-soft">
                     /month
                   </span>
@@ -356,7 +357,7 @@ export default function Home() {
                   Yearly · save 2 months
                 </p>
                 <p className="mt-2 font-serif text-4xl font-medium text-ink">
-                  $390
+                  <LocalPrice interval="year" />
                   <span className="text-base font-sans font-normal text-ink-soft">
                     /year
                   </span>
@@ -371,7 +372,8 @@ export default function Home() {
                   Agency · 3+ agents
                 </p>
                 <p className="mt-2 font-serif text-4xl font-medium text-paper">
-                  $37.05
+                  <LocalAgencyFrom />
+                  <wbr />
                   <span className="text-base font-sans font-normal text-navy-soft">
                     /agent/month
                   </span>
@@ -467,7 +469,7 @@ export default function Home() {
                   </span>
                 </summary>
                 <p className="px-5 pb-5 text-sm leading-relaxed text-ink-soft">
-                  {faq.answer}
+                  <LocalText>{faq.answer}</LocalText>
                 </p>
               </details>
             ))}

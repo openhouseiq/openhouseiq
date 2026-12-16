@@ -1,3 +1,4 @@
+import { REGIONS, type Region } from "./regions";
 export type PriceImportance =
   | "not_a_priority"
   | "somewhat_important"
@@ -193,7 +194,6 @@ export type AgencyMember = {
 // agencies are quoted individually.
 export const AGENCY_MAX_SELF_SERVE_SEATS = 20;
 
-export const AGENCY_BASE_PRICE = { month: 39, year: 390 } as const;
 
 export const AGENCY_DISCOUNT_TIERS: { minSeats: number; maxSeats: number; discount: number }[] = [
   { minSeats: 1, maxSeats: 2, discount: 0 },
@@ -208,12 +208,12 @@ export function agencyDiscountForSeats(seats: number): number {
   return seats > AGENCY_MAX_SELF_SERVE_SEATS ? 0.15 : 0;
 }
 
-export function agencyPricePerAgent(seats: number, interval: "month" | "year"): number {
-  return Math.round(AGENCY_BASE_PRICE[interval] * (1 - agencyDiscountForSeats(seats)) * 100) / 100;
+export function agencyPricePerAgent(seats: number, interval: "month" | "year", region: Region = "AU"): number {
+  return Math.round(REGIONS[region][interval] * (1 - agencyDiscountForSeats(seats)) * 100) / 100;
 }
 
-export function agencyTotalPrice(seats: number, interval: "month" | "year"): number {
-  return Math.round(agencyPricePerAgent(seats, interval) * seats * 100) / 100;
+export function agencyTotalPrice(seats: number, interval: "month" | "year", region: Region = "AU"): number {
+  return Math.round(agencyPricePerAgent(seats, interval, region) * seats * 100) / 100;
 }
 
 export type Offer = {

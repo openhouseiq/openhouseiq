@@ -1,5 +1,7 @@
 "use client";
 
+import { useRegion } from "@/components/pricing/local";
+import { formatPrice } from "@/lib/regions";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { Subscription } from "@/lib/types";
@@ -19,6 +21,7 @@ export function BillingSection({
   const [loading, setLoading] = useState<"monthly" | "yearly" | "portal" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const region = useRegion();
   const isTrialing = subscription?.status === "trialing";
   const isActive = subscription?.status === "active";
   const hasStripeSubscription =
@@ -117,14 +120,14 @@ export function BillingSection({
             disabled={loading !== null}
             onClick={() => goToCheckout("monthly")}
           >
-            {loading === "monthly" ? "Loading…" : "Subscribe — $39/month"}
+            {loading === "monthly" ? "Loading…" : `Subscribe — ${formatPrice(region, "month")}/month`}
           </Button>
           <Button
             variant="secondary"
             disabled={loading !== null}
             onClick={() => goToCheckout("yearly")}
           >
-            {loading === "yearly" ? "Loading…" : "Subscribe — $390/year"}
+            {loading === "yearly" ? "Loading…" : `Subscribe — ${formatPrice(region, "year")}/year`}
           </Button>
           {subscription?.stripe_customer_id ? (
             <button

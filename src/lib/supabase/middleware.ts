@@ -7,6 +7,7 @@ const PUBLIC_PREFIXES = [
   "/reset-password",
   "/api/feedback",
   "/api/offers",
+  "/api/region",
   "/api/applicants",
   "/api/rental-applications",
   "/api/rental-retention",

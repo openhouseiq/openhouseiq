@@ -1,11 +1,15 @@
 "use client";
 
+import { useRegion } from "@/components/pricing/local";
+import { formatPrice } from "@/lib/regions";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 
 export function StartTrialSection() {
   const [loading, setLoading] = useState<"monthly" | "yearly" | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const region = useRegion();
 
   async function startTrial(plan: "monthly" | "yearly") {
     setError(null);
@@ -37,14 +41,14 @@ export function StartTrialSection() {
           disabled={loading !== null}
           onClick={() => startTrial("monthly")}
         >
-          {loading === "monthly" ? "Loading…" : "Start free trial — $39/month after"}
+          {loading === "monthly" ? "Loading…" : `Start free trial — ${formatPrice(region, "month")}/month after`}
         </Button>
         <Button
           variant="secondary"
           disabled={loading !== null}
           onClick={() => startTrial("yearly")}
         >
-          {loading === "yearly" ? "Loading…" : "Start free trial — $390/year after"}
+          {loading === "yearly" ? "Loading…" : `Start free trial — ${formatPrice(region, "year")}/year after`}
         </Button>
       </div>
       {error ? <p className="text-sm text-error">{error}</p> : null}

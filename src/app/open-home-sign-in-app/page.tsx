@@ -1,3 +1,4 @@
+import { LocalBillingNote, LocalText } from "@/components/pricing/local";
 import Link from "next/link";
 import { YouTubeVideo } from "@/components/marketing/YouTubeVideo";
 import type { Metadata } from "next";
@@ -266,7 +267,7 @@ export default function OpenHomeSignInAppPage() {
               <Button variant="secondary">See what visitors see</Button>
             </Link>
           </div>
-          <p className="mt-4 text-sm text-ink-soft">$39/month after the trial · Cancel anytime</p>
+          <p className="mt-4 text-sm text-ink-soft"><LocalText>$39</LocalText>/month after the trial · Cancel anytime</p>
         </section>
 
         <section className="border-t border-line bg-paper-card px-6 py-16">
@@ -410,7 +411,7 @@ export default function OpenHomeSignInAppPage() {
                     <td className="px-4 py-3 text-ink-soft">Free</td>
                     <td className="px-4 py-3 text-ink-soft">Free to about US$30 a month</td>
                     <td className="px-4 py-3 text-ink-soft">Part of your CRM subscription</td>
-                    <td className="px-4 py-3 font-medium text-ink">A$39 a month, everything included</td>
+                    <td className="px-4 py-3 font-medium text-ink"><LocalText>A$39 a month, everything included</LocalText></td>
                   </tr>
                 </tbody>
               </table>
@@ -442,7 +443,9 @@ export default function OpenHomeSignInAppPage() {
               ))}
             </div>
             <p className="mt-8 text-center text-sm text-ink-soft">
-              14-day free trial, then A$39 a month (roughly US$27; billed in Australian dollars).
+              <LocalBillingNote local="14-day free trial, then A$39 a month, billed in your local currency.">
+                14-day free trial, then A$39 a month (roughly US$27; billed in Australian dollars).
+              </LocalBillingNote>
             </p>
           </div>
         </section>
@@ -454,7 +457,16 @@ export default function OpenHomeSignInAppPage() {
               {FAQS.map((faq) => (
                 <details key={faq.question} className="rounded-md border border-line bg-paper-card p-5">
                   <summary className="cursor-pointer font-medium text-ink">{faq.question}</summary>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{faq.answer}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                    <LocalBillingNote
+                      local={faq.answer.replace(
+                        /Billing is in Australian dollars:.*$/,
+                        "You're billed in your local currency: A$39 a month.",
+                      )}
+                    >
+                      {faq.answer}
+                    </LocalBillingNote>
+                  </p>
                 </details>
               ))}
             </div>

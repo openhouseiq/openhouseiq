@@ -1,10 +1,11 @@
 "use client";
 
+import { useRegion } from "@/components/pricing/local";
+import { REGIONS, formatAmount, type Region } from "@/lib/regions";
 import { useState } from "react";
 import { Field } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import {
-  AGENCY_BASE_PRICE,
   AGENCY_DISCOUNT_TIERS,
   AGENCY_MAX_SELF_SERVE_SEATS,
   agencyDiscountForSeats,
@@ -21,10 +22,6 @@ const CONTACT_HREF =
 function daysLeft(iso: string): number {
   const ms = new Date(iso).getTime() - Date.now();
   return Math.max(0, Math.ceil(ms / (1000 * 60 * 60 * 24)));
-}
-
-function money(amount: number): string {
-  return `$${amount.toFixed(2)}`;
 }
 
 function formatDate(iso: string): string {
@@ -47,8 +44,8 @@ const STATUS_LABELS: Record<string, string> = {
 
 const seatOptions = Array.from({ length: AGENCY_MAX_SELF_SERVE_SEATS }, (_, i) => i + 1);
 
-function PriceTable({ interval }: { interval: "month" | "year" }) {
-  const base = AGENCY_BASE_PRICE[interval];
+function PriceTable({ interval, region }: { interval: "month" | "year"; region: Region }) {
+  const base = REGIONS[region][interval];
   return (
     <div className="rounded-md border border-line bg-white text-sm">
       {AGENCY_DISCOUNT_TIERS.map((t, i) => (
@@ -60,7 +57,7 @@ function PriceTable({ interval }: { interval: "month" | "year" }) {
             {t.minSeats === t.maxSeats ? `${t.minSeats}` : `${t.minSeats}–${t.maxSeats}`} agents
           </span>
           <span className="text-ink-soft">
-            {money(base * (1 - t.discount))} each
+            {formatAmount(region, base * (1 - t.discount), 2)} each
             {t.discount > 0 ? ` · ${Math.round(t.discount * 100)}% off` : ""}
           </span>
         </div>
@@ -81,8 +78,10 @@ export function CreateAgencyForm({ initialName }: { initialName?: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const perAgent = agencyPricePerAgent(seats, interval);
-  const total = agencyTotalPrice(seats, interval);
+  const region = useRegion();
+  const money = (amount: number) => formatAmount(region, amount, 2);
+  const perAgent = agencyPricePerAgent(seats, interval, region);
+  const total = agencyTotalPrice(seats, interval, region);
   const per = interval === "year" ? "year" : "month";
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -187,7 +186,7 @@ export function CreateAgencyForm({ initialName }: { initialName?: string }) {
         ) : null}
       </div>
 
-      <PriceTable interval={interval} />
+      <PriceTable interval={interval} region={region} />
 
       {error ? <p className="text-sm text-error">{error}</p> : null}
 
@@ -207,11 +206,13 @@ export function AgencyDashboard({
   members,
   isOwner,
   justPaid,
+  billingRegion,
 }: {
   agency: Agency | null;
   members: AgencyMember[];
   isOwner: boolean;
   justPaid: boolean;
+  billingRegion: Region;
 }) {
   const [memberList, setMemberList] = useState(members);
   const [now] = useState(() => Date.now());
@@ -258,11 +259,15 @@ export function AgencyDashboard({
     );
   }
 
+  // An existing plan is billed in its own currency, wherever the owner is now.
+  const money = (amount: number) => formatAmount(billingRegion, amount, 2);
+
   // An open invitation holds a licence until it is accepted or expires.
   const activeSeats = memberList.filter((m) => m.status === "active" || m.status === "invited").length;
   const freeSeats = Math.max(0, seats - activeSeats);
   const interval = agency.billing_interval ?? "month";
   const per = interval === "year" ? "year" : "month";
+  const totalFor = (n: number) => agencyTotalPrice(n, interval, billingRegion);
   const trialing = agency.status === "trialing";
   const nextSeats = pendingSeats ?? seats;
   const periodEnd = agency.current_period_end ? new Date(agency.current_period_end) : null;
@@ -276,7 +281,7 @@ export function AgencyDashboard({
     else periodStart.setMonth(periodStart.getMonth() - 1);
     const total = periodEnd.getTime() - periodStart.getTime();
     const remaining = Math.min(Math.max(periodEnd.getTime() - now, 0), total);
-    const diff = agencyTotalPrice(targetSeats, interval) - agencyTotalPrice(seats, interval);
+    const diff = totalFor(targetSeats) - totalFor(seats);
     proratedCharge = Math.round(diff * (remaining / total) * 100) / 100;
   }
 
@@ -425,8 +430,8 @@ export function AgencyDashboard({
             </p>
             <p className="mt-1 text-sm text-ink-soft">
               {trialing ? "First bill" : "Next bill"}:{" "}
-              {money(agencyTotalPrice(nextSeats, interval))} per {per} ({nextSeats} ×{" "}
-              {money(agencyPricePerAgent(nextSeats, interval))})
+              {money(totalFor(nextSeats))} per {per} ({nextSeats} ×{" "}
+              {money(agencyPricePerAgent(nextSeats, interval, billingRegion))})
               {periodEnd ? ` on ${formatDate(periodEnd.toISOString())}` : ""}
             </p>
             {pendingSeats !== null ? (
@@ -486,11 +491,11 @@ export function AgencyDashboard({
           <p className="mt-3 text-sm text-ink-soft">
             {targetSeats > seats
               ? trialing
-                ? `New total: ${money(agencyTotalPrice(targetSeats, interval))} per ${per}. Nothing is charged until your trial ends.`
-                : `New total: ${money(agencyTotalPrice(targetSeats, interval))} per ${per}. Charged today, pro rata for the rest of this ${per}: about ${money(proratedCharge ?? 0)}.`
+                ? `New total: ${money(totalFor(targetSeats))} per ${per}. Nothing is charged until your trial ends.`
+                : `New total: ${money(totalFor(targetSeats))} per ${per}. Charged today, pro rata for the rest of this ${per}: about ${money(proratedCharge ?? 0)}.`
               : trialing
-                ? `New total: ${money(agencyTotalPrice(targetSeats, interval))} per ${per}, from your first bill.`
-                : `New total: ${money(agencyTotalPrice(targetSeats, interval))} per ${per}, from ${periodEnd ? formatDate(periodEnd.toISOString()) : "your next billing date"}. Nothing is refunded for this ${per}.`}
+                ? `New total: ${money(totalFor(targetSeats))} per ${per}, from your first bill.`
+                : `New total: ${money(totalFor(targetSeats))} per ${per}, from ${periodEnd ? formatDate(periodEnd.toISOString()) : "your next billing date"}. Nothing is refunded for this ${per}.`}
           </p>
         ) : null}
         {seatsMessage ? <p className="mt-3 text-sm text-ink">{seatsMessage}</p> : null}

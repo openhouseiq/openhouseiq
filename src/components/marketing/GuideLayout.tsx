@@ -1,3 +1,4 @@
+import { LocalText } from "@/components/pricing/local";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
@@ -50,7 +51,7 @@ export function GuideLayout({
         <section className="border-t border-line bg-navy px-6 py-16 text-center">
           <h2 className="font-serif text-3xl font-medium text-paper">Try it at your next open home</h2>
           <p className="mx-auto mt-3 max-w-xl text-navy-soft">
-            One QR code per listing. Visitors sign in and leave feedback on their own phone. $39 a month after a 14-day free trial.
+            One QR code per listing. Visitors sign in and leave feedback on their own phone. <LocalText>$39</LocalText> a month after a 14-day free trial.
           </p>
           <div className="mt-8">
             <Link href="/signup">
@@ -99,7 +100,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
       {faqs.map((faq) => (
         <details key={faq.question} className="rounded-md border border-line bg-paper p-5">
           <summary className="cursor-pointer font-medium text-ink">{faq.question}</summary>
-          <p className="mt-3 text-sm leading-relaxed text-ink-soft">{faq.answer}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft"><LocalText>{faq.answer}</LocalText></p>
         </details>
       ))}
     </div>

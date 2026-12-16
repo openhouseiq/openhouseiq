@@ -23,6 +23,7 @@ Open Home Hero is not a CRM; it adds to the CRM an agent already uses. Each open
 ## Pricing (Australian dollars, one plan with every feature)
 - Monthly: $39 per month
 - Yearly: $390 per year (two months free)
+- New Zealand: NZ$45 per month or NZ$450 per year. United States: US$25 or US$250. United Arab Emirates: AED 95 or AED 950.
 - Agency plans: discounts per agent from 3 agents (5%), 11 agents (10%) and 16 agents (15%)
 - 14-day free trial
 
