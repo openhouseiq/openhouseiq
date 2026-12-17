@@ -112,6 +112,10 @@ const COMPARISON: { feature: string; cells: [string, string, string, string] }[]
     cells: ["No", "Often", "Often", "Yes, from you, replies come to you"],
   },
   {
+    feature: "Offers ranked against seller priorities",
+    cells: ["No", "No", "No", "Yes — every offer matched to what your seller wants"],
+  },
+  {
     feature: "Gets leads into your CRM",
     cells: ["Retype by hand", "Often through a third-party connector", "Only that CRM", "Direct to 4 CRMs, CSV for any other"],
   },
@@ -267,7 +271,7 @@ export default function OpenHomeSignInAppPage() {
               <Button variant="secondary">See what visitors see</Button>
             </Link>
           </div>
-          <p className="mt-4 text-sm text-ink-soft"><LocalText>$39</LocalText>/month after the trial · Cancel anytime</p>
+          <p className="mt-4 text-sm text-ink-soft"><LocalText>$39</LocalText>/month after the trial · No card needed · Nothing to pay unless you subscribe</p>
         </section>
 
         <section className="border-t border-line bg-paper-card px-6 py-16">
@@ -417,7 +421,7 @@ export default function OpenHomeSignInAppPage() {
               </table>
             </div>
             <p className="mt-3 text-center text-xs text-ink-soft">
-              Compared by type of tool, from public product information, November 2026. Using Rex?{" "}
+              Compared by type of tool, from public product information, December 2026. Using Rex?{" "}
               <Link href="/for-rex-users" className="underline hover:text-brass">
                 See how Open Home Hero works alongside it
               </Link>
@@ -482,6 +486,7 @@ export default function OpenHomeSignInAppPage() {
             <Link href="/signup">
               <Button variant="primary">Start your 14-day free trial</Button>
             </Link>
+            <p className="mt-4 text-sm text-navy-soft">No card needed · Nothing to pay unless you subscribe</p>
           </div>
         </section>
       </main>

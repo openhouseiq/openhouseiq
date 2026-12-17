@@ -90,10 +90,9 @@ export default async function WelcomePage() {
         ) : startingAgency ? (
           <>
             <p className="mt-2 text-sm text-ink-soft">
-              Last step: start your agency&apos;s 14-day free trial. We&apos;ll
-              ask for a card, but you won&apos;t be charged until the trial
-              ends. Once it&apos;s started you can add your agents from the
-              Agency page.
+              Last step: start your agency&apos;s 14-day free trial. No card
+              needed, and nothing to pay unless you subscribe. Once it&apos;s
+              started you can add your agents from the Agency page.
             </p>
             <section className="mt-8 rounded-md border border-line bg-paper-card p-6">
               <CreateAgencyForm initialName={existingAgencyName} />
@@ -102,10 +101,9 @@ export default async function WelcomePage() {
         ) : needsCard ? (
           <>
             <p className="mt-2 text-sm text-ink-soft">
-              Start your 14-day free trial. We&apos;ll ask for a card to set
-              up billing, but you won&apos;t be charged until your trial
-              ends — cancel any time before then and you won&apos;t pay
-              anything.
+              Start your 14-day free trial. No card needed, and nothing to
+              pay unless you subscribe — if you don&apos;t, your account
+              simply pauses at the end of the trial.
             </p>
             <section className="mt-8 rounded-md border border-line bg-paper-card p-6">
               <StartTrialSection />

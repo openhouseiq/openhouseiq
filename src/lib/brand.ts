@@ -17,7 +17,7 @@ export const BRAND_DOMAIN = "openhomehero.com.au";
  * Leave it empty and that line is simply not shown, so nothing placeholder
  * ever reaches the live site. Fill it in before deploying.
  */
-export const BUSINESS_ABN = "";
+export const BUSINESS_ABN = "23 485 696 972";
 
 /** The Open Home Hero Facebook page. */
 export const FACEBOOK_PAGE_URL = "https://www.facebook.com/openhomehero";

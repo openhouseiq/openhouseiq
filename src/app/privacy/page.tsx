@@ -27,7 +27,7 @@ export default function PrivacyPage() {
 
       <main className="mx-auto max-w-3xl px-6 pb-20">
         <h1 className="font-serif text-3xl font-medium text-ink">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-ink-soft">Last updated 8 November 2026</p>
+        <p className="mt-2 text-sm text-ink-soft">Last updated 17 December 2026</p>
 
         <div className="mt-8 space-y-6 text-sm leading-relaxed text-ink">
           <section>
@@ -108,11 +108,14 @@ export default function PrivacyPage() {
               Supabase (database, authentication, and file storage), Stripe
               (payments), Cloudflare (CAPTCHA/spam protection), and Netlify
               (hosting). Each processes data only as needed to provide their
-              service to us.
+              service to us. We choose Australian-region hosting where our
+              providers offer it; a small number of providers may process
+              data overseas as needed to provide their service, consistent
+              with the Australian Privacy Principles.
             </p>
             <p className="mt-2">
               If an agent or agency chooses to connect their own CRM (for
-              example VaultRE), a visitor&apos;s name, email, phone and their
+              example Pipedrive), a visitor&apos;s name, email, phone and their
               feedback or offer details are also sent to that CRM, so the
               agent can follow up. The agent&apos;s agency is responsible for how
               that CRM uses the information. Anonymous feedback is never sent.
